@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Real-Time Clock</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: #1a1a2e;
+            color: white;
+        }
+        #clock {
+            font-size: 60px;
+            font-weight: bold;
+            color: #00d2ff;
+            margin: 20px 0;
+        }
+        #date {
+            font-size: 22px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Real-Time Digital Clock</h2>
+<p>Updates every second using JavaScript</p>
+
+<div id="date"></div>
+<div id="clock"></div>
+
+<script>
+    function updateClock() {
+        var now = new Date();
+
+        var hours = now.getHours();
+        var minutes = now.getMinutes();
+        var seconds = now.getSeconds();
+
+        // Add leading zero if needed
+        hours = (hours < 10) ? "0" + hours : hours;
+        minutes = (minutes < 10) ? "0" + minutes : minutes;
+        seconds = (seconds < 10) ? "0" + seconds : seconds;
+
+        var timeStr = hours + ":" + minutes + ":" + seconds;
+        var dateStr = now.toDateString();
+
+        document.getElementById("clock").innerHTML = timeStr;
+        document.getElementById("date").innerHTML = dateStr;
+    }
+
+    // Update every 1000 milliseconds (1 second)
+    setInterval(updateClock, 1000);
+
+    // Call once immediately to avoid 1-second delay
+    updateClock();
+</script>
+
+</body>
+</html>
